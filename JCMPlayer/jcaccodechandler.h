@@ -38,7 +38,13 @@ private:
     int     m_videoWidth;
     int     m_videoHeight;
 
+    int     m_videoStreamIdx;
+    int     m_audioStreamIdx;
+
     AVFormatContext*    m_pFormatCtx = nullptr;
+
+    AVCodecContext*     m_pVideoCodecCtx  = nullptr;
+    AVCodecContext*     m_pAudioCodecCtx  = nullptr;
 
 };
 
