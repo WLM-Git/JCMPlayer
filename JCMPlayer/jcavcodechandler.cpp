@@ -1,8 +1,8 @@
-#include "jcaccodechandler.h"
+#include "jcavcodechandler.h"
 #include <QDebug>
 #include <QSize>
 
-JCACCodecHandler::JCACCodecHandler()\
+JCAVCodecHandler::JCAVCodecHandler()
     :m_videoPathString(""),
     m_videoWidth(0),
     m_videoHeight(0),
@@ -12,27 +12,27 @@ JCACCodecHandler::JCACCodecHandler()\
     qDebug() <<"FFmpeg:"<<av_version_info();
 }
 
-JCACCodecHandler::~JCACCodecHandler()
+JCAVCodecHandler::~JCAVCodecHandler()
 {
 
 }
 
-void JCACCodecHandler::SetVideoFilePath(const QString &path)
+void JCAVCodecHandler::SetVideoFilePath(const QString &path)
 {
     m_videoPathString = path;
 }
 
-QString JCACCodecHandler::GetVideoFilePath()
+QString JCAVCodecHandler::GetVideoFilePath()
 {
     return m_videoPathString;
 }
 
-QSize JCACCodecHandler::GetMediaWidthHeight()
+QSize JCAVCodecHandler::GetMediaWidthHeight()
 {
     return QSize(0,0);
 }
 
-int JCACCodecHandler::InitVideoCodec()
+int JCAVCodecHandler::InitVideoCodec()
 {
     //首先判断视频文件是否存在
     if(m_videoPathString.isEmpty())
@@ -44,15 +44,18 @@ int JCACCodecHandler::InitVideoCodec()
     QByteArray pathBytesArray = m_videoPathString.toLocal8Bit();
     const char* filePath = pathBytesArray.data();
 
+    //打开文件
     if(avformat_open_input(&m_pFormatCtx,filePath,nullptr,nullptr)!=0)
     {
         qDebug() << "Open input stream failed...";
         return -1;
     }
 
+    //读取码流信息
     if(avformat_find_stream_info(m_pFormatCtx,nullptr)<0)
     {
-        qDebug() << "avformat_find_stream_infofailed...";
+        qDebug() << "avformat_find_stream_info failed...";
+        avformat_close_input(&m_pFormatCtx);
         return -1;
     }
 
@@ -61,6 +64,7 @@ int JCACCodecHandler::InitVideoCodec()
     m_audioStreamIdx = -1;
     m_videoStreamIdx = -1;
 
+    //检查打开的容器中每一路流
     for(int i = 0 ; i < (int)m_pFormatCtx->nb_streams; i++)
     {
         AVCodecParameters* codecParameters = m_pFormatCtx->streams[i]->codecpar;
@@ -127,11 +131,23 @@ int JCACCodecHandler::InitVideoCodec()
         }
     }
 
+    m_videoWidth = m_pVideoCodecCtx->width;
+    m_videoHeight = m_pVideoCodecCtx->height;
+
+    AVStream* videoStream = m_pFormatCtx->streams[m_videoStreamIdx];
+    AVStream* audioStream = m_pFormatCtx->streams[m_audioStreamIdx];
+
+    m_vStreamRational = videoStream->time_base;
+    m_aStreamRational = audioStream->time_base;
+
+    qDebug() << "Video size: " << m_videoWidth << "x" << m_videoHeight;
+    qDebug() << "Video time base: " << m_vStreamRational.num << "/" << m_vStreamRational.den;
+    qDebug() << "Audio time base: " << m_aStreamRational.num << "/" << m_aStreamRational.den;
 
     return 0;
 }
 
-void JCACCodecHandler::UnInitVideoCodec()
+void JCAVCodecHandler::UnInitVideoCodec()
 {
     return;
 }

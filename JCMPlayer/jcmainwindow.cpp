@@ -48,7 +48,7 @@ void JCMainWindow::dropEvent(QDropEvent *event)
 
 void JCMainWindow::setupPlayerCentralWidget()
 {
-    m_pAVCodecHandler = new JCACCodecHandler();
+    m_pAVCodecHandler = new JCAVCodecHandler();
 }
 
 void JCMainWindow::releasePlayerCentralWidget()

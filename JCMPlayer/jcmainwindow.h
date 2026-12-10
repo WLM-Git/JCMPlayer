@@ -2,7 +2,7 @@
 #define JCMAINWINDOW_H
 
 #include <QMainWindow>
-#include "jcaccodechandler.h"
+#include "jcavcodechandler.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -28,6 +28,6 @@ private:
 
 private:
     Ui::JCMainWindow *ui;
-    JCACCodecHandler* m_pAVCodecHandler = nullptr;
+    JCAVCodecHandler* m_pAVCodecHandler = nullptr;
 };
 #endif // JCMAINWINDOW_H

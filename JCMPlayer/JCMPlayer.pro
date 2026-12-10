@@ -28,12 +28,12 @@ win32 {
 
 
 SOURCES += \
-    jcaccodechandler.cpp \
+    jcavcodechandler.cpp \
     main.cpp \
     jcmainwindow.cpp
 
 HEADERS += \
-    jcaccodechandler.h \
+    jcavcodechandler.h \
     jcmainwindow.h
 
 FORMS += \

@@ -1,5 +1,5 @@
-#ifndef JCACCODECHANDLER_H
-#define JCACCODECHANDLER_H
+#ifndef JCAVCODECHANDLER_H
+#define JCAVCODECHANDLER_H
 
 #include <QObject>
 extern "C"
@@ -20,11 +20,11 @@ enum MediaPlayStatus
     MEDIAPLAY_STATUS_STOP
 };
 
-class JCACCodecHandler
+class JCAVCodecHandler
 {
 public:
-    explicit JCACCodecHandler();
-    virtual ~JCACCodecHandler();
+    explicit JCAVCodecHandler();
+    virtual ~JCAVCodecHandler();
 
     void SetVideoFilePath(const QString& path);
     QString GetVideoFilePath();
@@ -46,6 +46,9 @@ private:
     AVCodecContext*     m_pVideoCodecCtx  = nullptr;
     AVCodecContext*     m_pAudioCodecCtx  = nullptr;
 
+    AVRational        m_vStreamRational;
+    AVRational        m_aStreamRational;
+
 };
 
-#endif // JCACCODECHANDLER_H
+#endif // JCAVCODECHANDLER_H
